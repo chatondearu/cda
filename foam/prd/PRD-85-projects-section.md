@@ -1,6 +1,6 @@
 # PRD-85 — PROJETS section
 
-- **Status**: review
+- **Status**: approved
 - **GitHub**: [#85](https://github.com/chatondearu/cda/issues/85)
 - **Date**: 2026-12-30
 - **Tags**: #product #content

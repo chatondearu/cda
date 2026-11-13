@@ -1,6 +1,6 @@
 # PLAN-85 — PROJETS section
 
-- **Status**: draft
+- **Status**: in-progress
 - **PRD**: [[../prd/PRD-85-projects-section|PRD-85]]
 - **GitHub**: [#85](https://github.com/chatondearu/cda/issues/85)
 - **Date**: 2026-12-30
@@ -11,7 +11,7 @@ Add a `projects` content collection, a list page, a detail page and the entry po
 them. Three projects get a page (Fluffmind as lead, nomorecallcenter, ai-dev-kit); Neomind is a
 name-only teaser. One PR per slice, each based on `dev`.
 
-The plan stays `draft` until PRD-85 is `approved`.
+PRD-85 is `approved`; slice 1 is [#87](https://github.com/chatondearu/cda/issues/87).
 
 ## Constraints (from ADRs)
 
@@ -84,7 +84,7 @@ One PR each. Issues are created once the breakdown has the maintainer's GO.
 
 | Slice | Issue | Blocked by | Tasks | Size |
 | ----- | ----- | ---------- | ----- | ---- |
-| 1 | to create | PRD approved | Collection, check, both pages, Fluffmind entry | M |
+| 1 | [#87](https://github.com/chatondearu/cda/issues/87) | PRD approved | Collection, check, both pages, Fluffmind entry | M |
 | 2 | to create | 1 | nomorecallcenter, ai-dev-kit, Neomind teaser | S |
 | 3 | to create | 2 | Home module, hero buttons, menu and footer, contact button | M |
 
@@ -96,21 +96,21 @@ makes the section visible.
 ### Slice 1 — Fluffmind, end to end
 
 - [ ] The `projects` collection exists with the fields above, and `fr` and `en` Fluffmind entries, lead, written from facts rechecked on its public pages.
-- [ ] The automated check covers every entry: required fields, the closed teaser list, one lead per locale, unique slug and order per locale, `related` slugs that are existing public projects, and a `fr` / `en` pair with the same `visibility` for each slug.
-- [ ] The check is proven with invalid samples, each failing for its own reason: a teaser with a tagline, a teaser with an unknown field, a teaser with a body, a public entry whose `related` names `neomind`, a slug without its `en` entry, a pair with different `visibility`.
+- [x] The automated check covers every entry: required fields, the closed teaser list, one lead per locale, unique slug and order per locale, `related` slugs that are existing public projects, and a `fr` / `en` pair with the same `visibility` for each slug.
+- [x] The check is proven with invalid samples, each failing for its own reason: a teaser with a tagline, a teaser with an unknown field, a teaser with a body, a public entry whose `related` names `neomind`, a slug without its `en` entry, a pair with different `visibility`.
 - [ ] `/projects` shows the module; with a single project it still looks intentional.
-- [ ] `/projects/fluffmind` shows the spec sheet, the four parts and the links; missing optional facts leave no empty row.
-- [ ] An unknown slug answers 404 with the localized message and a link to `/projects`.
-- [ ] `/projects` and the detail page each set a localized title and description through `usePageSeo` (F9). The detail page builds them from the entry's name and sentence.
-- [ ] Shared copy exists in `fr`, `en`, `zh` and `ja`.
+- [x] `/projects/fluffmind` shows the spec sheet, the four parts and the links; missing optional facts leave no empty row.
+- [x] An unknown slug answers 404 with the localized message and a link to `/projects`.
+- [x] `/projects` and the detail page each set a localized title and description through `usePageSeo` (F9). The detail page builds them from the entry's name and sentence.
+- [x] Shared copy exists in `fr`, `en`, `zh` and `ja`.
 
 **Acceptance**
 
-- [ ] `/projects` and `/en/projects` serve the Fluffmind name and sentence in the initial HTML.
-- [ ] `/zh/projects/fluffmind` shows the English entry.
-- [ ] `/projects/does-not-exist` answers 404, and its HTML links to `/projects`.
-- [ ] The initial HTML of `/projects` and `/projects/fluffmind` has its own title and description, not the site default, in the page language (a project name stays as is).
-- [ ] `pnpm check:ci` runs the new check and is green.
+- [x] `/projects` and `/en/projects` serve the Fluffmind name and sentence in the initial HTML.
+- [x] `/zh/projects/fluffmind` shows the English entry.
+- [x] `/projects/does-not-exist` answers 404, and its HTML links to `/projects`.
+- [x] The initial HTML of `/projects` and `/projects/fluffmind` has its own title and description, not the site default, in the page language (a project name stays as is).
+- [x] `pnpm check:ci` runs the new check and is green.
 
 ### Slice 2 — The three other projects
 

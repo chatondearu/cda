@@ -103,6 +103,23 @@
       "unfinished": "未完了"
     }
   },
+  "projects": {
+    "title": "プロジェクト",
+    "stack": "技術構成",
+    "comingSoon": "近日公開",
+    "openSheet": "詳細を見る",
+    "backToList": "プロジェクト一覧",
+    "status": {
+      "active": "ACT",
+      "beta": "BETA",
+      "standby": "STBY"
+    },
+    "links": {
+      "site": "サイトを開く",
+      "repo": "リポジトリ",
+      "docs": "ドキュメント"
+    }
+  },
   "system": {
     "title": "システム診断",
     "syncNominal": "SYNC: NOMINAL",
