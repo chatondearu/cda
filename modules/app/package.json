@@ -14,7 +14,8 @@
     "postinstall": "nuxt prepare",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "test": "node --test \"test/**/*.test.mjs\""
   },
   "dependencies": {
     "@chatondearu/db": "workspace:*",

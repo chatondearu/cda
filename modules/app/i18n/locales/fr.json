@@ -103,6 +103,23 @@
       "unfinished": "UNFINISHED"
     }
   },
+  "projects": {
+    "title": "PROJETS",
+    "stack": "Stack",
+    "comingSoon": "Bientôt disponible",
+    "openSheet": "OUVRIR_LA_FICHE",
+    "backToList": "TOUS_LES_PROJETS",
+    "status": {
+      "active": "ACT",
+      "beta": "BETA",
+      "standby": "STBY"
+    },
+    "links": {
+      "site": "OUVRIR_LE_SITE",
+      "repo": "DÉPÔT",
+      "docs": "DOCUMENTATION"
+    }
+  },
   "system": {
     "title": "SYSTEM_DIAGNOSTICS",
     "syncNominal": "SYNC: NOMINAL",

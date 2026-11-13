@@ -9,6 +9,8 @@ interface Props {
   href?: string
   /** Native button type; ignored in link mode. Defaults to `button` so it never submits a form by accident. */
   type?: 'button' | 'submit' | 'reset'
+  /** Tertiary only: `>>` prefix, and hover inverts so the label stays readable in both themes. */
+  marker?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -70,7 +72,12 @@ const classes: Record<string, string> = {
     'bg-transparent px-2 py-2 text-[11px] font-bold uppercase tracking-widest text-primary transition-none hover:text-primary_fixed_dim',
 }
 
-const mergedClass = computed(() => [classes[props.variant], attrs.class].filter(Boolean))
+const markerClass
+  = 'bg-transparent px-2 py-2 text-[11px] font-bold uppercase tracking-widest text-primary transition-none hover:bg-primary hover:text-on_primary'
+
+const hasMarker = computed(() => props.marker && props.variant === 'tertiary')
+
+const mergedClass = computed(() => [hasMarker.value ? markerClass : classes[props.variant], attrs.class].filter(Boolean))
 
 const passthroughAttrs = computed(() => {
   const { class: _drop, ...rest } = attrs as Record<string, unknown>
@@ -86,6 +93,7 @@ const passthroughAttrs = computed(() => {
     :href="linkHref"
     :class="mergedClass"
   >
+    <span v-if="hasMarker" aria-hidden="true">&gt;&gt; </span>
     <slot />
   </NuxtLink>
   <button
@@ -94,6 +102,7 @@ const passthroughAttrs = computed(() => {
     :type="props.type"
     :class="mergedClass"
   >
+    <span v-if="hasMarker" aria-hidden="true">&gt;&gt; </span>
     <slot />
   </button>
 </template>

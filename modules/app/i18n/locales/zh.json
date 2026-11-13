@@ -103,6 +103,23 @@
       "unfinished": "未完成"
     }
   },
+  "projects": {
+    "title": "项目",
+    "stack": "技术栈",
+    "comingSoon": "即将推出",
+    "openSheet": "查看项目",
+    "backToList": "所有项目",
+    "status": {
+      "active": "ACT",
+      "beta": "BETA",
+      "standby": "STBY"
+    },
+    "links": {
+      "site": "打开网站",
+      "repo": "代码仓库",
+      "docs": "文档"
+    }
+  },
   "system": {
     "title": "系统诊断",
     "syncNominal": "SYNC: NOMINAL",

@@ -34,6 +34,33 @@ export default defineContentConfig({
         order: z.number(),
       }),
     }),
+    // The public / teaser rule lives in test/projects-content.test.mjs, not here.
+    projects: defineCollection({
+      type: 'page',
+      source: 'projects/*/*.md',
+      schema: z.object({
+        slug: z.string(),
+        locale: z.enum(['fr', 'en']),
+        order: z.number(),
+        ref: z.string(),
+        title: z.string(),
+        visibility: z.enum(['public', 'teaser']),
+        tagline: z.string().optional(),
+        status: z.enum(['active', 'beta']).optional(),
+        stack: z.array(z.string()).optional(),
+        lead: z.boolean().optional(),
+        role: z.string().optional(),
+        started: z.string().optional(),
+        license: z.string().optional(),
+        image: z.string().optional(),
+        links: z.object({
+          site: z.string().url().optional(),
+          repo: z.string().url().optional(),
+          docs: z.string().url().optional(),
+        }).optional(),
+        related: z.array(z.string()).optional(),
+      }),
+    }),
     career_timeline: defineCollection({
       type: 'page',
       source: 'career/*/*.md',
