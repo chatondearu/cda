@@ -11,8 +11,8 @@ foam/           # Knowledge graph (wikilinks)
   product/      # Vision, rules
   features/     # Shipped / backlog (sync via import-kanban.sh)
   architecture/ # Topic guides linked to ADRs
-prd/            # Product Requirements Documents
-plans/          # Implementation plans
+foam/prd/            # Product Requirements Documents
+foam/plans/          # Implementation plans
 ```
 
 ## Bootstrap
