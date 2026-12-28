@@ -1,6 +1,6 @@
 # PRD-46 — Replace OG placeholders and restore robots/home meta
 
-- **Status**: approved
+- **Status**: shipped
 - **GitHub**: [#46](https://github.com/chatondearu/cda/issues/46)
 - **Date**: 2026-10-09
 - **Tags**: #portal #p0

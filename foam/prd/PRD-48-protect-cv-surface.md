@@ -1,6 +1,6 @@
 # PRD-48 — Protect CV surface beyond path obscurity
 
-- **Status**: approved
+- **Status**: shipped
 - **GitHub**: [#48](https://github.com/chatondearu/cda/issues/48)
 - **Date**: 2026-10-09
 - **Tags**: #portal #p0

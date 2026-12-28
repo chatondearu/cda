@@ -22,10 +22,12 @@ logs
 .env
 .env.*
 !.env.example
+mise.local.toml
 
 .direnv/
 .pnpm/
 modules/db/generated/*.sql
 
 # One-off Firestore migration dumps (may contain sensitive data)
-tmp/.orch/
+tmp/
+.orch/
