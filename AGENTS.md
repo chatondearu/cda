@@ -122,8 +122,8 @@ You are an expert fullstack/frontend developer specialized in Nuxt 3/4, the Vue.
 2. Fall back to Nix when host tools are missing or broken:
    - `nix develop -c pnpm ...`
    - `nix develop -c npx ...`
-3. If direnv is blocked, run `direnv allow` at project root.
-4. Keep Nix files consistent: `flake.nix`, `flake.lock`, `.envrc` (`use flake`). Do not remove the flake.
+3. Mise loads `.env` and `.env.local` (`mise.toml` `[env]`); activate Mise in your shell, since `.envrc` no longer loads them.
+4. Keep Nix files consistent: `flake.nix`, `flake.lock`. Do not remove the flake; `.envrc` no longer runs `use flake`, so run `nix develop` manually.
 5. For app-specific commands, use workspace filters from repo root:
    - `mise exec -- pnpm --filter @chatondearu/app dev` (or `nix develop -c pnpm --filter @chatondearu/app dev`)
    - `mise exec -- pnpm --filter @chatondearu/app build`
