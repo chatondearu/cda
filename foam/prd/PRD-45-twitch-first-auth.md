@@ -1,6 +1,6 @@
 # PRD-45 — Twitch-first community auth hardening
 
-- **Status**: approved
+- **Status**: shipped
 - **GitHub**: [#45](https://github.com/chatondearu/cda/issues/45)
 - **Date**: 2026-10-09
 - **Tags**: #portal #p0

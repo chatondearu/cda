@@ -1,6 +1,6 @@
 # PRD-47 — HTTP security headers and Umami privacy posture
 
-- **Status**: approved
+- **Status**: shipped
 - **GitHub**: [#47](https://github.com/chatondearu/cda/issues/47)
 - **Date**: 2026-10-09
 - **Tags**: #portal #p0

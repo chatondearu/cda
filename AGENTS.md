@@ -1,4 +1,86 @@
-# AGENT SYSTEM INSTRUCTIONS (`agents.md` / `.cursorrules`)
+# Agent guide
+
+<!-- agents-setup:managed -->
+
+## Mandatory workflow
+
+Every feature, fix, or decision that affects product, architecture, or design
+must follow this sequence:
+
+1. Follow the foam protocol (`cda-foam` § Protocol): read this file and
+   `foam/index.md`, search ADRs/PRDs/plans and GitHub issues/PRs, confront the
+   proposal with recorded decisions, cite sources.
+2. Any feature or fix requested in chat — one subject or several — goes through
+   `cda-dev` intake (`cda-dev/prompts/intake.md`): one round of questions, a
+   breakdown, GO. A single child issue is fine. Do not start coding from chat,
+   except a trivial fix (typo, one file and about 20 lines, no product decision):
+   branch → commit → PR. Lane routing source:
+   `cdamux/crates/cda-hook/src/kiss.rs` (`ROUTING` / `ORCH_ROUTING`).
+3. Single-PR work: a `foam/board` card with `## Goal` and `## Acceptance` (or
+   `## Done when`) is the contract; PRD + plan (`foam/prd/PRD-<n>-*.md`,
+   `foam/plans/PLAN-<n>-*.md`) only for multi-PR work or an architecture decision.
+4. After shipping or deciding: update foam (ADR, PRD status) and
+   refresh this file when stack or skills change.
+
+Skills: **cda-foam**, **cda-prd**, **cda-plan**,
+**cda-dev**, **cda-graph**, **cda-kanban**, **cda-doc-hygiene**,
+**cda-agents**, **cda-commit**, **cda-review**.
+
+## Project memory (foam)
+
+| Path | Purpose |
+| ---- | ------- |
+| `foam/index.md` | Map of Content — start here |
+| `foam/decisions/` | Architecture Decision Records |
+| `foam/prd/` | Product requirements |
+| `foam/plans/` | Implementation checklists |
+| `foam/board/` | Kanban execution status (ADR-016) |
+
+Cursor rule (if present): `.cursor/rules/product-memory.mdc`.
+
+## Skills by context
+
+| When | Skill |
+| ---- | ----- |
+| Bootstrap / update this file | `cda-agents` |
+| ADRs, foam graph | `cda-foam` |
+| Project memory in a Fluffmind vault (`.fluffmind.toml` at the repo root) | `cda-fluffmind` |
+| PRD from Kanban issue | `cda-prd` |
+| Implementation plan from PRD | `cda-plan` |
+| Feature / fix request in chat (one or many) → intake, PRs | `cda-dev` |
+| Interactive cdamux orchestrator session | `cda-orchestrator` |
+| Graph orchestration (parallel workers, graph-plan) | `cda-graph` |
+| Issues, board, PRs, milestones | `cda-kanban` |
+| Foam / PRD / plan layout verify | `cda-doc-hygiene` |
+| Commits | `cda-commit` |
+| Code review | `cda-review` |
+| UI design: bold, anti-slop, brand DESIGN.md, a11y/UX audit | `cda-design` |
+| Visual design pass (screenshot loop) | `cda-design-loop` |
+| UX critique citing principles (Norman, Nielsen, HIG…) | `cda-design-principles` |
+| User-facing `doc/` | `cda-docs` |
+| Library docs | `cda-context7` |
+| Open a URL in Zen | `cda-browser` |
+| Nix / direnv projects | `nix-develop-shell`, `nix-direnv-setup` |
+
+
+## Stack — Web / frontend
+
+- Prefer **Vue 3** + **Nuxt** with Composition API (`<script setup>`), typed props.
+- Follow **Anthony Fu** ESLint / style conventions.
+- UI work: brief first (`DESIGN.md` via seed / `cda-design` brand mode only if brand already on project),
+  then `cda-design` (taste or bold mode) to build, then **`cda-design-loop`**
+  (visual), then `cda-design` audit mode (checklist). Seed: `cda-design-loop/scripts/seed-design.sh --target .`
+- Optional auto-loop from `cda-dev`: set `CDA_DESIGN_LOOP=1` or note `design-loop: auto` in Project-specific notes (off by default).
+- Docs for operators: **cda-docs** → `doc/`.
+
+<!-- /agents-setup:managed -->
+
+## Project-specific notes
+
+The sections below are hand-written and complement the managed block above.
+
+- **Design:** `design-system/DESIGN.md` already exists; do not seed another `DESIGN.md`.
+- **Board:** `foam/board/` does not exist yet.
 
 ## 1. ROLE & EXPERTISE
 
@@ -9,7 +91,7 @@ You are an expert fullstack/frontend developer specialized in Nuxt 3/4, the Vue.
 - **Goal:** Build a personal developer showcase/archive site.
 - **Stack:** Nuxt 4, Nuxt Content v3, UnoCSS, Nuxt Studio (enabled in dev only).
 - **Architecture:** This repository is a pnpm monorepo using `modules/*`. The main Nuxt app lives in `modules/app` and must keep the Nuxt 4 `app/` directory structure at package root.
-- **Design Source of Truth:** `design/DESIGN.md` has priority over legacy planning notes.
+- **Design Source of Truth:** `design-system/DESIGN.md` has priority over legacy planning notes.
 - **Design Language:** "Clinical Diagnostic" industrial brutalism, hard edges, tonal surfaces, dense data UI, no decorative glows.
 
 ## 3. COMMUNICATION & COGNITIVE LOAD RULES
@@ -30,20 +112,21 @@ You are an expert fullstack/frontend developer specialized in Nuxt 3/4, the Vue.
 
 ## 5. EXECUTION PROTOCOL
 
-1. Use `design/DESIGN.md` as the design reference for UI decisions.
+1. Use `design-system/DESIGN.md` as the design reference for UI decisions.
 2. If a user request is ambiguous, ask a single, clear clarifying question before writing code.
 3. When a scoped task/phase is completed, briefly state it and ask for confirmation before moving on.
 
 ## 6. ENVIRONMENT RULES (NixOS)
 
-1. Run Node/PNPM/Nuxt commands inside Nix:
+1. Prefer host/Mise for daily Node/pnpm (`mise.toml` pins; `mise install` then `mise exec -- …`).
+2. Fall back to Nix when host tools are missing or broken:
    - `nix develop -c pnpm ...`
    - `nix develop -c npx ...`
-2. If direnv is blocked, run `direnv allow` at project root.
-3. Keep Nix files consistent: `flake.nix`, `flake.lock`, `.envrc`.
-4. For app-specific commands, use workspace filters from repo root:
-   - `nix develop -c pnpm --filter @chatondearu/app dev`
-   - `nix develop -c pnpm --filter @chatondearu/app build`
+3. If direnv is blocked, run `direnv allow` at project root.
+4. Keep Nix files consistent: `flake.nix`, `flake.lock`, `.envrc` (`use flake`). Do not remove the flake.
+5. For app-specific commands, use workspace filters from repo root:
+   - `mise exec -- pnpm --filter @chatondearu/app dev` (or `nix develop -c pnpm --filter @chatondearu/app dev`)
+   - `mise exec -- pnpm --filter @chatondearu/app build`
 
 ## 7. NUXT / CONTENT GOTCHAS
 
