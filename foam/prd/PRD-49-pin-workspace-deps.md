@@ -1,6 +1,6 @@
 # PRD-49 — Pin floating latest workspace dependencies
 
-- **Status**: shipped
+- **Status**: partial
 - **GitHub**: [#49](https://github.com/chatondearu/cda/issues/49)
 - **Date**: 2026-10-08
 - **Tags**: #infra #deps

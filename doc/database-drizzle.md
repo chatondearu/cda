@@ -15,6 +15,10 @@ Optional defaults:
 
 - `drizzle.config.ts` falls back to `postgres://postgres:postgres@localhost:5432/chatondearu` for local tooling convenience.
 
+`.env` and `.env.local` are loaded by Mise (`mise.toml`). The `nix develop`
+commands below get those variables only when Mise is active in the shell you run
+them from.
+
 ## Local PostgreSQL with Docker Compose
 
 This repository includes `docker-compose.yml` with a ready-to-use PostgreSQL service.

@@ -118,7 +118,7 @@ You are an expert fullstack/frontend developer specialized in Nuxt 3/4, the Vue.
 
 ## 6. ENVIRONMENT RULES (NixOS)
 
-1. Prefer host/Mise for daily Node/pnpm (`mise.toml` pins; `mise install` then `mise exec -- …`).
+1. Prefer host/Mise for daily Node/pnpm (`mise.toml` pins; `mise trust` once, `mise install`, then `mise exec -- …`).
 2. Fall back to Nix when host tools are missing or broken:
    - `nix develop -c pnpm ...`
    - `nix develop -c npx ...`
