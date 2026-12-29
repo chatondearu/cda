@@ -17,7 +17,7 @@
     "lint": "pnpm -r lint",
     "typecheck": "pnpm --filter @chatondearu/app typecheck",
     "test": "pnpm -r test",
-    "check:ci": "pnpm lint && pnpm typecheck",
+    "check:ci": "pnpm lint && pnpm typecheck && pnpm test",
     "db:typecheck": "pnpm --filter @chatondearu/db typecheck",
     "db:generate": "pnpm --filter @chatondearu/db db:generate",
     "db:migrate": "pnpm --filter @chatondearu/db db:migrate",
