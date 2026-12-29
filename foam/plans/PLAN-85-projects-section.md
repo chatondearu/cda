@@ -32,11 +32,11 @@ The plan stays `draft` until PRD-85 is `approved`.
 
 ### Out of scope
 
-- PRD-85 § Non-goals. Slices 4 and 5 only start if questions 7 and 8 ask for them.
+- PRD-85 § Non-goals, including the ecosystem map and `zh` / `ja` entries (decided 2026-12-30).
 
 ## Technical approach
 
-**Collection.** `projects`, page type, one Markdown file per project and locale, like `archive`.
+**Collection.** `projects`, page type, one Markdown file per project and locale (`fr`, `en`), like `archive`.
 
 | Field | Public | Teaser |
 | ----- | ------ | ------ |
@@ -61,12 +61,12 @@ the home page.
 
 | Fact | Consequence |
 | ---- | ----------- |
-| `HudNodeGraph` draws a linear chain linking each node to the next | It would show false links between projects; it cannot be the ecosystem map as is (slice 4) |
+| `HudNodeGraph` draws a linear chain linking each node to the next | It would show false links between projects: use text links, not this component |
 | `UiStatusChip` has two variants, error and secondary, at 8 px | `STBY` needs a neutral variant; the size is below N2 |
 | `HudSpecLabel` rows are 9 px | Below N2: needs a larger size option |
 | `HudCornerMarks` positions against its nearest positioned ancestor | The lead module must be a positioned container |
 | Tertiary `UiButton` has no `>>` prefix | Add it once in the component, after checking current uses |
-| The mobile dock shows the first five menu entries | A sixth entry silently hides the last one (question 1) |
+| The mobile dock shows the first five menu entries | Keep the menu at five entries; a sixth would silently disappear |
 | The top bar already renders the page `h1` | Project pages start at `h2` until that changes |
 | The archive detail page answers 200 for an unknown slug | Do not copy that behaviour (F8) |
 | The CV host redirects every path to `/` | `/projects` needs no extra guard; the home module stays in the main-host branch |
@@ -80,9 +80,7 @@ One PR each. Issues are created once the breakdown has the maintainer's GO.
 | ----- | ----- | ---------- | ----- | ---- |
 | 1 | to create | PRD approved | Collection, check, both pages, Fluffmind entry | M |
 | 2 | to create | 1 | nomorecallcenter, ai-dev-kit, Neomind teaser | S |
-| 3 | to create | 2, questions 1 and 2 | Home module, menu, contact button | M |
-| 4 | only if question 7 = B | 2 | Ecosystem map | M |
-| 5 | only if question 8 = B | 2 | `zh` and `ja` entries | S |
+| 3 | to create | 2 | Home module, hero buttons, menu and footer, contact button | M |
 
 After slice 1 the pages work but nothing links to them, so a partial list is not promoted. Slice 3
 makes the section visible.
@@ -122,31 +120,16 @@ makes the section visible.
 ### Slice 3 — Entry points
 
 - [ ] The home page shows the module before the Twitch timeline, with a link to `/projects`.
-- [ ] The side menu and mobile dock follow the answer to question 1, with one word for projects in the menu, the dock and the page title.
-- [ ] The hero buttons follow the answer to question 2.
+- [ ] The side menu and mobile dock hold five entries: home, projects, archives, timeline, contact. Projects uses one word in the menu, the dock and the page title.
+- [ ] The footer gains a cassette link and keeps the diagnostics one.
+- [ ] The primary hero button opens `/projects` and the secondary one `/contact`. The timeline button goes; the page stays in the menu.
 - [ ] The contact page's projects button opens `/projects`.
 
 **Acceptance**
 
 - [ ] From `/`, the Fluffmind repository is at most two clicks away.
-- [ ] At 375 px the dock contains projects, and every page that left the menu is still reachable.
+- [ ] At 375 px the dock shows the five entries, and cassette and diagnostics open from the footer.
 - [ ] On the CV host, `/` shows only the access gate.
-
-### Slice 4 — Ecosystem map (conditional)
-
-- [ ] A design-system component draws a graph from explicit links, not from list order, with an accessible text equivalent. The links are the `related` data of the entries, and Neomind is not on the map.
-
-**Acceptance**
-
-- [ ] No line joins two projects that are not declared as related.
-
-### Slice 5 — `zh` and `ja` entries (conditional)
-
-- [ ] Each public project and the teaser have `zh` and `ja` entries, reviewed by a reader of the language.
-
-**Acceptance**
-
-- [ ] No English fallback is left on `/zh/projects` and `/ja/projects`.
 
 ### After the last slice
 
@@ -158,7 +141,7 @@ makes the section visible.
 | Risk | Mitigation |
 | ---- | ---------- |
 | A Neomind detail leaks through an entry, a commit or a PR | Forbidden fields fail CI; reviewers check the PR text; the privacy rule is in the PRD |
-| Two epics edit the home page at once (#55) | Question 2 settles who owns what before slice 3 starts |
+| Two epics edit the home page at once (#55) | This epic owns the hero buttons and the projects module, #55 the signed-in composition; check open PRs on the home page before slice 3 |
 | Facts go stale (status, licence, links) | Short entries that point to the project's site; facts rechecked when written |
 | Changing shared components alters other pages | Add variants or size options; leave the current defaults unchanged |
 | Copy published before approval | Question 4 holds the merge of slices 1 and 2 |
