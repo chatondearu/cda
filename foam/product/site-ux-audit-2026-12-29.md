@@ -93,7 +93,7 @@ Everything about size, color, alignment or overflow is therefore a code reading,
 - Screen: side menu, mobile dock
 - Element: `navItems` (`modules/design-system/app/composables/useSystemData.ts:109-115`)
 - Principle: few entries, grouped by task (L, Hick; K, navigation); each screen serves a goal (AF, goals)
-- Current: `BASE_ACCUEIL · CHRONO_LOG · DEPOT_ARCHIVES · CASSETTE_VOIX · DIAG_SYSTEME`. `CASSETTE_VOIX` itself says the player "will come later" (`pages/cassette.vue:81`). `DIAG_SYSTEME` shows simulated measurements. `Contact` and `CDA_LAB` are not in the menu. The mobile dock cuts at 5 entries (`UiMobileDockNav.vue:15`).
+- Current: `BASE_ACCUEIL · CHRONO_LOG · DEPOT_ARCHIVES · CASSETTE_VOIX · DIAG_SYSTEME`. `CASSETTE_VOIX` itself says the player "will come later" (`pages/cassette.vue:81`). `DIAG_SYSTEME` shows decorative telemetry (see D1). `Contact` and `CDA_LAB` are not in the menu. The mobile dock cuts at 5 entries (`UiMobileDockNav.vue:15`).
 - Proposed: `ACCUEIL · PROJETS · ARCHIVES · PARCOURS · CONTACT`. Cassette, CDA_LAB and diagnostics move to the footer under a "MODULES" heading.
 
 #### G3. Footer links do not say where they lead — Medium
@@ -343,12 +343,12 @@ Everything about size, color, alignment or overflow is therefore a code reading,
 
 ### 1.8 Diagnostics `/system/diag`
 
-#### D1. Simulated measurements presented as a diagnostic — Low
+#### D1. Browser measurements and invented values presented alike as a diagnostic — Low
 - Screen: `/system/diag`
 - Element: `pages/system/diag.vue`, `useSystemData.ts:232-300`
 - Principle: true status (NN1). **Partly a note of taste: this is the "noise" layer the design source wants.**
-- Current: latency, temperature and memory derived from pointer and scroll.
-- Proposed: keep as a design system demo, out of the main menu, labelled `SIMULATION`.
+- Current: the values mix real browser data with decoration. `LATENCY` is a rescaled composite of navigation timing, network RTT and resource timings, plus a scroll jitter. `MEM_LOAD` is the JS heap usage where `performance.memory` exists, otherwise an estimate from DOM size, scroll speed and device memory. `CORE TEMP` is computed from those two, with cooling when idle. Coordinates are fictional, driven by pointer, device orientation and scroll. Nothing on screen tells these apart.
+- Proposed: keep out of the main menu. Label per value rather than marking the whole page `SIMULATION`: invented values (`CORE TEMP`, coordinates) as `SIM`, derived ones (`LATENCY`, `MEM_LOAD`) as estimates.
 
 ### 1.9 Sign-in `/login`
 
@@ -547,7 +547,7 @@ PROJETS_LIÉS : PRJ-02 · PRJ-03                     << PRJ-03   PRJ-02 >>
 
 None of the three public repositories appears in `/archive`: the sync dates from 2026-04-22. Running it again would add them to the archives, which does not replace a project page.
 
-**Proposed entries.** All content below comes from public pages (GitHub README and each project's site). Quoted taglines are the projects' own, to be reused as is.
+**Proposed entries.** Content below comes from public pages (GitHub README and each project's site) and, for ai-dev-kit, also from an installed copy of the kit (`README.md`, `PHILOSOPHY.md`). Quoted taglines are the projects' own, to be reused as is.
 
 **PRJ-01 · FLUFFMIND** — proposed lead project (site, documentation, downloadable releases)
 - Project tagline: "Write it down. Let your AI pick it up."
@@ -574,7 +574,7 @@ None of the three public repositories appears in `/archive`: the sync dates from
 
 **PRJ-04 · reserved slot** — see § 3.5. No content proposed.
 
-**Links between projects, for the ecosystem map** (public sources only)
+**Links between projects, for the ecosystem map** (same sources)
 
 | From | To | Link |
 | ---- | -- | ---- |
