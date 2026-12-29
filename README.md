@@ -4,27 +4,41 @@ Monorepo pnpm pour les modules `@chatondearu/*` (app Nuxt + futurs packages).
 
 ## Prérequis
 
-- **Nix + direnv** (recommandé)
-- Sinon: **Node.js** + **pnpm** (non recommandé sur cette instance NixOS)
+- **Mise** (recommandé): versions de Node et pnpm fixées dans `mise.toml`
+- En secours: **Nix** (`nix develop`), à lancer manuellement
 
-## Setup (NixOS / direnv)
+## Setup (Mise)
 
-1. Autoriser direnv:
-
-```bash
-direnv allow
-```
-
-1. Installer les dépendances du workspace:
+1. Approuver la configuration du projet:
 
 ```bash
-nix develop -c pnpm install
+mise trust
 ```
+
+2. Installer les outils:
+
+```bash
+mise install
+```
+
+3. Activer Mise dans le shell (à ajouter à la configuration du shell; exemple pour zsh, adapter pour bash ou fish). Cette activation charge aussi `.env` et `.env.local`:
+
+```bash
+eval "$(mise activate zsh)"
+```
+
+4. Installer les dépendances du workspace:
+
+```bash
+mise exec -- pnpm install
+```
+
+Si Mise ne fonctionne pas, préfixer les commandes par `nix develop -c` (ex. `nix develop -c pnpm install`).
 
 ## Dev (app principale)
 
 ```bash
-nix develop -c pnpm dev
+mise exec -- pnpm dev
 ```
 
 Le serveur tourne sur `http://localhost:3000` (`modules/app`).
@@ -32,8 +46,8 @@ Le serveur tourne sur `http://localhost:3000` (`modules/app`).
 ## Commandes utiles (workspace)
 
 ```bash
-nix develop -c pnpm build
-nix develop -c pnpm --filter @chatondearu/app preview
+mise exec -- pnpm build
+mise exec -- pnpm --filter @chatondearu/app preview
 ```
 
 ## Déploiement
@@ -54,6 +68,6 @@ docker run --rm -p 3000:3000 cda-app:local   # http://localhost:3000
 - **pnpm**: si tu vois un warning “Ignored build scripts”, tu peux autoriser les builds nécessaires via:
 
 ```bash
-nix develop -c pnpm approve-builds
+mise exec -- pnpm approve-builds
 ```
 
