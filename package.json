@@ -16,6 +16,7 @@
     "prepare": "husky",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm --filter @chatondearu/app typecheck",
+    "test": "pnpm -r test",
     "check:ci": "pnpm lint && pnpm typecheck",
     "db:typecheck": "pnpm --filter @chatondearu/db typecheck",
     "db:generate": "pnpm --filter @chatondearu/db db:generate",
