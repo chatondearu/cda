@@ -29,22 +29,29 @@ async function onSocial(provider: 'discord' | 'twitch') {
 }
 
 async function onSubmit() {
+  // Enter key or a second click can fire before the button re-renders as disabled.
+  if (pending.value)
+    return
+
   errorMessage.value = ''
   pending.value = true
 
-  await auth.signIn.email(
-    { email: email.value, password: password.value },
-    {
-      onError: (ctx: { error: { message?: string } }) => {
-        errorMessage.value = ctx.error.message ?? t('genericError')
+  try {
+    await auth.signIn.email(
+      { email: email.value, password: password.value },
+      {
+        onError: (ctx: { error: { message?: string } }) => {
+          errorMessage.value = ctx.error.message ?? t('genericError')
+        },
+        onSuccess: () => {
+          navigateTo(callbackURL.value)
+        },
       },
-      onSuccess: () => {
-        navigateTo(callbackURL.value)
-      },
-    },
-  )
-
-  pending.value = false
+    )
+  }
+  finally {
+    pending.value = false
+  }
 }
 
 async function onSignOut() {
@@ -184,6 +191,7 @@ useSeoMeta({
             <UiButton
               class="w-full justify-center"
               type="submit"
+              :disabled="pending"
               :aria-busy="pending"
             >
               {{ t('signInAction') }}
