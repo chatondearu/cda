@@ -7,12 +7,15 @@ interface Props {
   variant?: 'primary' | 'secondary' | 'tertiary'
   to?: string
   href?: string
+  /** Native button type; ignored in link mode. Defaults to `button` so it never submits a form by accident. */
+  type?: 'button' | 'submit' | 'reset'
 }
 
 const props = withDefaults(defineProps<Props>(), {
   variant: 'primary',
   to: undefined,
   href: undefined,
+  type: 'button',
 })
 
 const attrs = useAttrs()
@@ -88,7 +91,7 @@ const passthroughAttrs = computed(() => {
   <button
     v-else
     v-bind="passthroughAttrs"
-    type="button"
+    :type="props.type"
     :class="mergedClass"
   >
     <slot />
