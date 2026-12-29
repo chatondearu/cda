@@ -12,6 +12,7 @@ Map of Content (MOC). Start here before product or architecture decisions.
 ## Product
 
 - [[product/vision|Vision & positioning]]
+- [[product/site-ux-audit-2026-12-29|Site UI/UX audit and project showcase plan (2026-12-29)]]
 
 ## Features
 
