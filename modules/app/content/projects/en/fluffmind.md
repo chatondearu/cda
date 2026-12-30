@@ -13,6 +13,7 @@ license: MIT
 links:
   site: https://chatondearu.github.io/fluffmind
   repo: https://github.com/chatondearu/fluffmind
+related: [ai-dev-kit]
 ---
 
 ### The problem
