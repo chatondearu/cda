@@ -39,7 +39,7 @@ _(No ADRs yet — copy [[decisions/ADR-template|ADR-template]] to record the fir
 | [[prd/PRD-47-security-headers-umami|PRD-47]] | shipped |
 | [[prd/PRD-48-protect-cv-surface|PRD-48]] | shipped |
 | [[prd/PRD-49-pin-workspace-deps|PRD-49]] | partial |
-| [[prd/PRD-85-projects-section|PRD-85]] · [[plans/PLAN-85-projects-section|PLAN-85]] | approved |
+| [[prd/PRD-85-projects-section|PRD-85]] · [[plans/PLAN-85-projects-section|PLAN-85]] | shipped |
 
 - PRD template: `foam/prd/template.md`
 - Plan template: `foam/plans/template.md`

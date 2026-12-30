@@ -139,6 +139,8 @@ You are an expert fullstack/frontend developer specialized in Nuxt 3/4, the Vue.
 6. Keep `nuxt-studio` enabled in dev only to avoid production build failures when repository metadata is not configured.
 7. New shared/publishable packages must use the `@chatondearu/*` namespace.
 8. For design-system mode switching, use the shared composable `modules/design-system/app/composables/useThemeMode.ts` (single source of truth for persistence and DOM class toggling).
+9. The `projects` collection (`modules/app/content/projects/{fr,en}/<slug>.md`) drives `/projects` and the home module. The content schema does not enforce the public / teaser rule: `modules/app/scripts/projects-content.mjs` does, run by `pnpm test`.
+10. The Neomind entry is a teaser and holds only `slug`, `locale`, `order`, `ref`, `title`, `visibility`, with no body. Never write any other Neomind detail in a file, commit, issue or PR without the maintainer's OK (PRD-85 § Privacy rule).
 
 ## 8. I18N RULES (NUXT)
 
@@ -153,6 +155,7 @@ You are an expert fullstack/frontend developer specialized in Nuxt 3/4, the Vue.
 6. Keep `html[lang]` controlled by i18n; avoid manual per-page `useHead({ htmlAttrs: { lang: ... } })`.
 7. For Nuxt Content archive entries, keep localized files under `modules/app/content/archive/<locale>/` and include a `locale` frontmatter field.
 8. Translation key naming should stay consistent and scalable (`section.component.label` style where relevant).
+9. `projects` entries exist in `fr` and `en` only; `zh` and `ja` pages show the English one (`useProjectsLocale()`). Each slug needs both entries with the same `visibility`.
 
 ### Do / Don't (Quick Examples)
 
