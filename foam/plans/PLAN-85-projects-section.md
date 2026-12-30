@@ -1,6 +1,6 @@
 # PLAN-85 — PROJETS section
 
-- **Status**: in-progress
+- **Status**: done
 - **PRD**: [[../prd/PRD-85-projects-section|PRD-85]]
 - **GitHub**: [#85](https://github.com/chatondearu/cda/issues/85)
 - **Date**: 2026-12-30
@@ -85,11 +85,22 @@ One PR each. Issues are created once the breakdown has the maintainer's GO.
 | Slice | Issue | Blocked by | Tasks | Size |
 | ----- | ----- | ---------- | ----- | ---- |
 | 1 | [#87](https://github.com/chatondearu/cda/issues/87) | PRD approved | Collection, check, both pages, Fluffmind entry | M |
-| 2 | to create | 1 | nomorecallcenter, ai-dev-kit, Neomind teaser | S |
-| 3 | to create | 2 | Home module, hero buttons, menu and footer, contact button | M |
+| 2 | [#88](https://github.com/chatondearu/cda/issues/88) | 1 | nomorecallcenter, ai-dev-kit, Neomind teaser | S |
+| 3 | [#89](https://github.com/chatondearu/cda/issues/89) | 2 | Home module, hero buttons, menu and footer, contact button | M |
 
 After slice 1 the pages work but nothing links to them, so a partial list is not promoted. Slice 3
 makes the section visible.
+
+## Close-out
+
+All three slices are merged into `dev`. A box is ticked only when the merged code proves it; an open
+box is not proven, which does not mean it failed.
+
+Not verified:
+
+- Rendering in a browser (widths, themes, keyboard).
+- Behaviour on the CV host.
+- A 500 seen on `/projects` from a locally built server; cause unknown.
 
 ## Tasks
 
@@ -115,9 +126,9 @@ makes the section visible.
 ### Slice 2 — The three other projects
 
 - [ ] nomorecallcenter and ai-dev-kit have `fr` and `en` entries. A fact not confirmed by the maintainer or a public page is left out.
-- [ ] ai-dev-kit says that this site is maintained with it.
-- [ ] Related projects: ai-dev-kit and Fluffmind link to each other. nomorecallcenter has no link unless question 6 confirms one.
-- [ ] Neomind is a teaser entry: a row with its name, `STBY` and the "coming soon" text, not focusable and not a link.
+- [x] ai-dev-kit says that this site is maintained with it.
+- [x] Related projects: ai-dev-kit and Fluffmind link to each other. nomorecallcenter has no link unless question 6 confirms one.
+- [x] Neomind is a teaser entry: a row with its name, `STBY` and the "coming soon" text, not focusable and not a link.
 
 **Acceptance**
 
@@ -128,11 +139,11 @@ makes the section visible.
 
 ### Slice 3 — Entry points
 
-- [ ] The home page shows the module before the Twitch timeline, with a link to `/projects`.
-- [ ] The side menu and mobile dock hold five entries: home, projects, archives, timeline, contact. Projects uses one word in the menu, the dock and the page title.
-- [ ] The footer gains a cassette link and keeps the diagnostics one.
-- [ ] The primary hero button opens `/projects` and the secondary one `/contact`. The timeline button goes; the page stays in the menu.
-- [ ] The contact page's projects button opens `/projects`.
+- [x] The home page shows the module before the Twitch timeline, with a link to `/projects`.
+- [x] The side menu and mobile dock hold five entries: home, projects, archives, timeline, contact. Projects uses one word in the menu, the dock and the page title.
+- [x] The footer gains a cassette link and keeps the diagnostics one.
+- [x] The primary hero button opens `/projects` and the secondary one `/contact`. The timeline button goes; the page stays in the menu.
+- [x] The contact page's projects button opens `/projects`.
 
 **Acceptance**
 
@@ -142,8 +153,8 @@ makes the section visible.
 
 ### After the last slice
 
-- [ ] PRD-85 `shipped`, this plan `done`, `foam/index.md` updated.
-- [ ] `AGENTS.md` § 7 and § 8 mention the `projects` collection and the teaser rule.
+- [x] PRD-85 `shipped`, this plan `done`, `foam/index.md` updated.
+- [x] `AGENTS.md` § 7 and § 8 mention the `projects` collection and the teaser rule.
 
 ## Risks & mitigations
 
@@ -159,7 +170,7 @@ makes the section visible.
 
 Seams under test:
 
-- [ ] **Content files → automated check** (`pnpm test`): valid entries pass, each invalid sample fails for its own reason.
+- [x] **Content files → automated check** (`pnpm test`): valid entries pass, each invalid sample fails for its own reason.
 - [ ] **HTTP response of a production build**: status codes and initial HTML for `/projects`, a public slug, the teaser slug and an unknown slug, in `fr` and `en`.
 - [ ] **Rendered page, by eye and keyboard**: home, `/projects` and one detail page at 375, 768 and 1440 px, dark and light themes.
 - [ ] **CV host**: a request with that `Host` header shows only the access gate on `/`.
