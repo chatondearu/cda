@@ -37,9 +37,9 @@ usePageSeo({
         </UiButton>
         <UiButton
           variant="secondary"
-          :to="localePath('/archive')"
+          :to="localePath('/projects')"
         >
-          {{ t('contact.archiveAction') }}
+          {{ t('contact.projectsAction') }}
         </UiButton>
       </template>
     </UiHeroCommand>

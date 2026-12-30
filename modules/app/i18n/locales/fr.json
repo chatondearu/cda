@@ -40,13 +40,12 @@
     "timeline": "CHRONO_LOG",
     "archive": "DEPOT_ARCHIVES",
     "cassette": "CASSETTE_VOIX",
-    "diag": "DIAG_SYSTEME",
+    "contact": "CONTACT",
     "dock": {
       "home": "ACCUEIL",
       "timeline": "LOG",
       "archive": "ARCHIVE",
-      "cassette": "VOIX",
-      "diag": "DIAG"
+      "contact": "CONTACT"
     }
   },
   "home": {
@@ -57,8 +56,8 @@
     "heroTitleLine1": "JOURNAL_DE_BORD",
     "heroTitleLine3": "CODE_AND_LIVE",
     "heroDescription": "Je construis des experiences web solides avec Vue/Nuxt, puis je les raconte en live avec la communaute. Ici, tu trouveras autant de code que d histoire de creation.",
-    "ctaPrimary": "ECRIRE_A_CHATON",
-    "ctaSecondary": "VOIR_MON_PARCOURS"
+    "ctaPrimary": "VOIR_LES_PROJETS",
+    "ctaSecondary": "ECRIRE_A_CHATON"
   },
   "contact": {
     "seoTitle": "CONTACT // CHATONDEARU",
@@ -67,7 +66,7 @@
     "heroTitleLine3": "LET_S_TALK",
     "heroDescription": "Une idee, une mission, une collab ou juste un message sympa ? Le canal est ouvert.",
     "mailAction": "M_ENVOYER_UN_MESSAGE",
-    "archiveAction": "PARCOURIR_LES_PROJETS",
+    "projectsAction": "PARCOURIR_LES_PROJETS",
     "slaHint": "Je reponds en general sous 24 a 72h, selon la charge et les lives.",
     "channelsTitle": "CANAUX_DIRECTS",
     "protocolTitle": "CADRE_DE_COLLAB",
