@@ -47,12 +47,18 @@ The plan stays `draft` until PRD-85 is `approved`.
 | `lead` | exactly one `true` per locale | forbidden |
 | Markdown body | required, the four parts of F6 | forbidden |
 
-- The schema stays flat, with optional fields. The public / teaser rule is enforced by the automated check, not by the schema alone.
-- The "coming soon" text and `STBY` come from the locale files, so the teaser file holds nothing but the name.
+- **Teaser fields are a closed list** (PRD F3): `slug`, `locale`, `order`, `ref`, `title`, `visibility`. The check rejects anything else, including a field this table does not know.
+- `related[]` holds slugs of existing public projects only. A link to a teaser fails the check.
+- The schema stays flat, with optional fields. The public / teaser rule is enforced by the automated check on the source files, not by the schema alone.
+- The "coming soon" text and `STBY` come from the locale files, not from the teaser entry.
 - The audit also proposed a `private` visibility and more statuses. No project needs them, so they are left out.
 
-**Locale fallback.** Current locale, then `en`, resolved per project so a partly translated set never
-hides one. Same idea as the Twitch timeline, which falls back for the whole list.
+**Locale fallback.** `fr` and `en` use their own entries; `zh` and `ja` use the `en` ones. The fallback
+alone cannot show a project that has no `en` entry, so the check guarantees the pair: every slug has a
+`fr` and an `en` entry with the same `visibility`.
+
+**404.** The repository has no custom error page. The detail page itself sets the 404 status during
+server rendering and shows the localized message and the `/projects` link in the normal layout.
 
 **One module, two places.** The lead + cluster module is a single component used by `/projects` and
 the home page.
@@ -63,9 +69,9 @@ the home page.
 | ---- | ----------- |
 | `HudNodeGraph` draws a linear chain linking each node to the next | It would show false links between projects: use text links, not this component |
 | `UiStatusChip` has two variants, error and secondary, at 8 px | `STBY` needs a neutral variant; the size is below N2 |
-| `HudSpecLabel` rows are 9 px | Below N2: needs a larger size option |
+| `HudSpecLabel` has 9 px rows, keys at 40 % opacity and divider lines | Breaks N1 and N2: add an option with larger rows, readable keys and no dividers; the default stays |
 | `HudCornerMarks` positions against its nearest positioned ancestor | The lead module must be a positioned container |
-| Tertiary `UiButton` has no `>>` prefix | Add it once in the component, after checking current uses |
+| Tertiary `UiButton` has no `>>` prefix, and the settings menu uses it for an icon-only button | Make the prefix opt-in, off by default |
 | The mobile dock shows the first five menu entries | Keep the menu at five entries; a sixth would silently disappear |
 | The top bar already renders the page `h1` | Project pages start at `h2` until that changes |
 | The archive detail page answers 200 for an unknown slug | Do not copy that behaviour (F8) |
@@ -90,17 +96,20 @@ makes the section visible.
 ### Slice 1 — Fluffmind, end to end
 
 - [ ] The `projects` collection exists with the fields above, and `fr` and `en` Fluffmind entries, lead, written from facts rechecked on its public pages.
-- [ ] The automated check covers every entry: required and forbidden fields, one lead per locale, unique slug and order per locale, `related` slugs that exist. It is proven with invalid samples, including a teaser with a tagline and one with a body.
+- [ ] The automated check covers every entry: required fields, the closed teaser list, one lead per locale, unique slug and order per locale, `related` slugs that are existing public projects, and a `fr` / `en` pair with the same `visibility` for each slug.
+- [ ] The check is proven with invalid samples, each failing for its own reason: a teaser with a tagline, a teaser with an unknown field, a teaser with a body, a public entry whose `related` names `neomind`, a slug without its `en` entry, a pair with different `visibility`.
 - [ ] `/projects` shows the module; with a single project it still looks intentional.
 - [ ] `/projects/fluffmind` shows the spec sheet, the four parts and the links; missing optional facts leave no empty row.
-- [ ] An unknown slug answers 404 with a link back to `/projects`.
+- [ ] An unknown slug answers 404 with the localized message and a link to `/projects`.
+- [ ] `/projects` and the detail page each set a localized title and description through `usePageSeo` (F9). The detail page builds them from the entry's name and sentence.
 - [ ] Shared copy exists in `fr`, `en`, `zh` and `ja`.
 
 **Acceptance**
 
 - [ ] `/projects` and `/en/projects` serve the Fluffmind name and sentence in the initial HTML.
 - [ ] `/zh/projects/fluffmind` shows the English entry.
-- [ ] `/projects/does-not-exist` answers 404.
+- [ ] `/projects/does-not-exist` answers 404, and its HTML links to `/projects`.
+- [ ] The initial HTML of `/projects` and `/projects/fluffmind` has its own title and description, not the site default, in the page language (a project name stays as is).
 - [ ] `pnpm check:ci` runs the new check and is green.
 
 ### Slice 2 — The three other projects
@@ -114,7 +123,7 @@ makes the section visible.
 
 - [ ] `/projects` shows four projects, Fluffmind first.
 - [ ] `/projects/neomind` answers 404 in every locale.
-- [ ] The Neomind files hold only the fields allowed in the teaser column, and the PR text adds nothing to them.
+- [ ] The Neomind files hold only the six fields of the closed teaser list, and the PR text adds nothing to them.
 - [ ] The maintainer has approved the copy (question 4).
 
 ### Slice 3 — Entry points

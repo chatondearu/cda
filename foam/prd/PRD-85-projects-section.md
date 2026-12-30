@@ -62,8 +62,8 @@ Questions 1, 2, 7 and 8 were answered on 2026-12-30.
 **Content**
 
 - [ ] F1. A `projects` content collection holds one entry per project in `fr` and in `en`. The `zh` and `ja` pages show the English entry.
-- [ ] F2. An entry is either `public` or `teaser`. A public entry carries: reference code, name, one plain sentence, status, role, stack, start date, licence, links (site, repository, docs), related projects. Links and unknown facts are optional; an unknown fact is hidden, never invented.
-- [ ] F3. A teaser entry carries only its name, reference code and sort order. Any other field or body text fails the automated check (F12).
+- [ ] F2. An entry is either `public` or `teaser`. A public entry carries: reference code, name, one plain sentence, status, role, stack, start date, licence, links (site, repository, docs), related projects. Links and unknown facts are optional; an unknown fact is hidden, never invented. Related projects are existing **public** projects only, never a teaser.
+- [ ] F3. A teaser entry holds exactly these fields: `slug`, `locale`, `order`, `ref`, `title`, `visibility`. This is a closed list: any other field, or any body text, fails the automated check (F12).
 - [ ] F4. Exactly one entry per locale is the lead. A teaser cannot be the lead.
 
 **Pages**
@@ -71,7 +71,7 @@ Questions 1, 2, 7 and 8 were answered on 2026-12-30.
 - [ ] F5. `/projects` lists the four projects: the lead in a large module, the others in a dense cluster, in `order`.
 - [ ] F6. `/projects/<slug>` shows a public project: spec sheet, then four short parts (problem, what it does, how it is built, status and next step), its links and its related projects as text links.
 - [ ] F7. The teaser row shows the name, `STBY` and a localized "coming soon" text. It is not a link.
-- [ ] F8. An unknown slug, or the slug of a teaser, answers HTTP 404 and shows a way back to `/projects`.
+- [ ] F8. An unknown slug, or the slug of a teaser, answers HTTP 404. The page keeps the site layout and shows a localized message with a link to `/projects`.
 - [ ] F9. Both pages have their own localized title and description (`usePageSeo`).
 
 **Entry points**
@@ -81,12 +81,12 @@ Questions 1, 2, 7 and 8 were answered on 2026-12-30.
 
 **Safeguard**
 
-- [ ] F12. An automated check, run by `pnpm test`, rejects an entry that breaks F2, F3 or F4.
+- [ ] F12. An automated check, run by `pnpm test`, rejects entries that break F2, F3 or F4. It also requires every slug to have both a `fr` and an `en` entry with the same `visibility`.
 
 ### Non-functional
 
 - [ ] N1. Design follows `design-system/DESIGN.md`: tonal surfaces instead of divider lines, corner marks on the lead module only, text status chips (`ACT`, `BETA`, `STBY`), no new standard icon in the module or pages.
-- [ ] N2. Text that carries information is at least 0.6875 rem (DESIGN.md § 3) and reaches 4.5:1 contrast in dark and light themes.
+- [ ] N2. Text that carries information is at least 0.6875 rem (DESIGN.md § 3) and reaches 4.5:1 contrast in dark and light themes. This covers the projects module and pages; the existing dock and footer styles are left to audit proposal 6.
 - [ ] N3. Readable at 375, 768 and 1440 px, with no horizontal scroll and full keyboard access.
 - [ ] N4. Code names are in English; every sentence and action label is in the page language, with its accents, and every code name is followed by a plain sentence.
 - [ ] N5. Project images are stored in the repository, never loaded from a third party.
