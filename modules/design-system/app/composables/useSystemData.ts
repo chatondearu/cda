@@ -108,10 +108,11 @@ export function useSystemData() {
 
   const navItems = computed<NavItem[]>(() => [
     { label: t('nav.home'), to: '/', icon: 'home', dockLabel: t('nav.dock.home') },
-    { label: t('nav.timeline'), to: '/timeline', icon: 'timeline', dockLabel: t('nav.dock.timeline') },
+    // One word everywhere: the menu and dock reuse the projects page title.
+    { label: t('projects.title'), to: '/projects', icon: 'deployed_code', dockLabel: t('projects.title') },
     { label: t('nav.archive'), to: '/archive', icon: 'inventory_2', dockLabel: t('nav.dock.archive') },
-    { label: t('nav.cassette'), to: '/cassette', icon: 'settings_voice', dockLabel: t('nav.dock.cassette') },
-    { label: t('nav.diag'), to: '/system/diag', icon: 'analytics', dockLabel: t('nav.dock.diag') },
+    { label: t('nav.timeline'), to: '/timeline', icon: 'timeline', dockLabel: t('nav.dock.timeline') },
+    { label: t('nav.contact'), to: '/contact', icon: 'mail', dockLabel: t('nav.dock.contact') },
   ])
 
   const timelineItems: TimelineItem[] = [

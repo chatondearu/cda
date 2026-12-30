@@ -12,6 +12,7 @@ const footerLinks = computed(() => [
   { label: t('layout.footerLinks.exit'), to: '/' },
   { label: t('layout.footerLinks.contact'), to: '/contact' },
   { label: t('layout.footerLinks.diag'), to: '/system/diag' },
+  { label: t('nav.cassette'), to: '/cassette' },
   { label: t('layout.footerLinks.lab'), to: '/cda-lab' },
   { label: t('layout.footerLinks.archive'), to: '/archive' },
 ])

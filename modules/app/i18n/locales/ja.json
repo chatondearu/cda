@@ -40,13 +40,12 @@
     "timeline": "タイムライン",
     "archive": "アーカイブ",
     "cassette": "ボイス",
-    "diag": "診断",
+    "contact": "連絡",
     "dock": {
       "home": "ホーム",
       "timeline": "ログ",
       "archive": "保管",
-      "cassette": "音声",
-      "diag": "診断"
+      "contact": "連絡"
     }
   },
   "home": {
@@ -57,8 +56,8 @@
     "heroTitleLine1": "制作ログ",
     "heroTitleLine3": "CODE_AND_LIVE",
     "heroDescription": "Vue/Nuxtで堅実なプロダクトを作り、その裏側を配信でコミュニティと共有しています。",
-    "ctaPrimary": "CHATONに連絡する",
-    "ctaSecondary": "タイムラインを見る"
+    "ctaPrimary": "プロジェクトを見る",
+    "ctaSecondary": "CHATONに連絡する"
   },
   "contact": {
     "seoTitle": "CONTACT // CHATONDEARU",
@@ -67,7 +66,7 @@
     "heroTitleLine3": "LET_S_TALK",
     "heroDescription": "相談、コラボ、ちょっとしたメッセージでも歓迎です。",
     "mailAction": "メッセージを送る",
-    "archiveAction": "プロジェクトを見る",
+    "projectsAction": "プロジェクトを見る",
     "slaHint": "通常は24〜72時間以内に返信します（稼働状況と配信スケジュールによります）。",
     "channelsTitle": "直接チャネル",
     "protocolTitle": "協業スタイル",

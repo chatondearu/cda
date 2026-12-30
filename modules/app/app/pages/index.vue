@@ -3,6 +3,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const streamerItems = useStreamerTimeline()
 const { data: archiveRows } = await useArchiveList()
+const { data: projects } = await useProjectsList()
 const requestUrl = useRequestURL()
 const config = useRuntimeConfig()
 const requestHost = requestUrl.host.split(':')[0]?.trim().toLowerCase() ?? ''
@@ -63,14 +64,31 @@ else {
         </template>
 
         <template #actions>
-          <UiButton :to="localePath('/contact')">
+          <UiButton :to="localePath('/projects')">
             {{ t('home.ctaPrimary') }}
           </UiButton>
-          <UiButton variant="secondary" :to="localePath('/timeline')">
+          <UiButton variant="secondary" :to="localePath('/contact')">
             {{ t('home.ctaSecondary') }}
           </UiButton>
         </template>
       </UiHeroCommand>
+      <section class="px-4 py-12 md:px-14">
+        <UiSectionHeader
+          readable
+          code="REF-02"
+          :title="t('projects.title')"
+        />
+        <AppProjectsModule :projects="projects" />
+        <div class="mt-4 flex justify-end">
+          <UiButton
+            variant="tertiary"
+            marker
+            to="/projects"
+          >
+            {{ t('projects.backToList') }}
+          </UiButton>
+        </div>
+      </section>
       <UiTimeline :items="[...streamerItems]" />
       <section class="p-8 md:p-16">
         <UiArchiveRepositoryHeader />

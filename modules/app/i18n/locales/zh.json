@@ -40,13 +40,12 @@
     "timeline": "时间线",
     "archive": "档案库",
     "cassette": "语音",
-    "diag": "诊断",
+    "contact": "联系",
     "dock": {
       "home": "主页",
       "timeline": "日志",
       "archive": "档案",
-      "cassette": "语音",
-      "diag": "诊断"
+      "contact": "联系"
     }
   },
   "home": {
@@ -57,8 +56,8 @@
     "heroTitleLine1": "创作航行日志",
     "heroTitleLine3": "CODE_AND_LIVE",
     "heroDescription": "我用 Vue/Nuxt 打造可靠的产品，也会在直播里真实分享创作过程与取舍。",
-    "ctaPrimary": "联系_CHATON",
-    "ctaSecondary": "查看我的时间线"
+    "ctaPrimary": "查看项目",
+    "ctaSecondary": "联系_CHATON"
   },
   "contact": {
     "seoTitle": "CONTACT // CHATONDEARU",
@@ -67,7 +66,7 @@
     "heroTitleLine3": "LET_S_TALK",
     "heroDescription": "有想法、项目合作，或者只是想打个招呼？我都欢迎。",
     "mailAction": "给我发消息",
-    "archiveAction": "查看项目档案",
+    "projectsAction": "浏览项目",
     "slaHint": "我通常会在 24 到 72 小时内回复，具体取决于工作量和直播安排。",
     "channelsTitle": "直接渠道",
     "protocolTitle": "协作方式",
